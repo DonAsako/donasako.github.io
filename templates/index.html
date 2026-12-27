@@ -1,6 +1,17 @@
 {% extends 'base.html' %}
 {% from 'macros.html' import score, section_head %}
 {% block full_title %}{{ content.site.name }}, security researcher{% endblock %}
+{% block description %}{{ content.site.lead }}. Articles, published CVEs and certifications.{% endblock %}
+{% block schema %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    'name': content.site.name,
+    'url': content.site.base_url | string,
+    'jobTitle': 'Security researcher',
+    'sameAs': content.whoami.profiles | map(attribute='url') | map('string') | list,
+} | tojson }}</script>
+{% endblock %}
 {% block main_class %} class="compact"{% endblock %}
 {% block name %}
 <h1 class="name">{{ content.site.name }}</h1>

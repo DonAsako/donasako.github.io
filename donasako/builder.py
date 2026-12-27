@@ -26,6 +26,7 @@ class Page:
 def _pages(content: Content) -> Iterator[Page]:
     yield Page('/', 'index.html')
     yield Page('/404.html', '404.html')
+    yield Page('/robots.txt', 'robots.txt')
     yield Page('/whoami/', 'whoami.html')
     if content.cves:
         yield Page('/cves/', 'cves.html')

@@ -1,3 +1,4 @@
+import json
 import re
 import shutil
 from pathlib import Path
@@ -194,3 +195,36 @@ def test_sitemap_lists_every_page(site: Site) -> None:
         '/articles/category/web/',
         '/articles/one/',
     ]
+
+
+def json_ld(page: str) -> dict[str, object]:
+    match = re.search(r'<script type="application/ld\+json">(.*?)</script>', page)
+    assert match
+    data = json.loads(match[1])
+    assert isinstance(data, dict)
+    return data
+
+
+def test_article_schema(site: Site) -> None:
+    site.write_article('one', title='</script> & "quotes"', date='2026-01-02')
+    site.build()
+    data = json_ld(site.read('articles/one'))
+    assert data['headline'] == '</script> & "quotes"'
+    assert data['datePublished'] == '2026-01-02'
+    assert data['url'] == 'https://example.org/articles/one/'
+    assert data['author'] == {'@type': 'Person', 'name': 'Test', 'url': 'https://example.org/'}
+
+
+def test_home_schema_lists_profiles(site: Site) -> None:
+    profile = {'label': 'GitHub', 'text': 'github.com/test', 'url': 'https://github.com/test'}
+    site.write_json('whoami', {'bio': [], 'email': 'test@example.org', 'profiles': [profile]})
+    site.build()
+    data = json_ld(site.read(''))
+    assert data['name'] == 'Test'
+    assert data['sameAs'] == ['https://github.com/test']
+
+
+def test_robots_gives_the_sitemap_address(site: Site) -> None:
+    site.build()
+    robots = (site.root / 'dist' / 'robots.txt').read_text('utf-8')
+    assert 'Sitemap: https://example.org/sitemap.xml' in robots

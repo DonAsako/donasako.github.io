@@ -2,6 +2,17 @@
 {% set current = 'articles' %}
 {% block title %}{{ article.title }}{% endblock %}
 {% block description %}{{ article.summary }}{% endblock %}
+{% block schema %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    'headline': article.title,
+    'description': article.summary,
+    'datePublished': article.date | string,
+    'url': url,
+    'author': {'@type': 'Person', 'name': content.site.name, 'url': content.site.base_url | string},
+} | tojson }}</script>
+{% endblock %}
 {% block content %}
 <article class="article">
 <header>
