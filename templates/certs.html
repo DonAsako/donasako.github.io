@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% set current = 'certs' %}
+{% block title %}Certifications{% endblock %}
+{% block content %}
+<header class="top"><h1>Certifications</h1></header>
+<ul class="list">
+{% for cert in content.certs %}
+<li class="row cert"><b>{{ cert.acronym }}</b><span><a href="{{ cert.url }}">{{ cert.name }}</a></span><span>{{ cert.issuer }}</span><span>{{ cert.year }}</span></li>
+{% endfor %}
+</ul>
+{% endblock %}

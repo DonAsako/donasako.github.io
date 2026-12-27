@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% set current = 'talks' %}
+{% block title %}Talks{% endblock %}
+{% block content %}
+<header class="top"><h1>Talks</h1></header>
+<ul class="list">
+{% for talk in content.talks %}
+<li class="row"><time class="muted" datetime="{{ talk.date }}">{{ talk.date }}</time><b>{{ talk.title }}</b><span>{{ talk.conference }}</span></li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,9 @@
+[general]
+contrib=contrib-title-conventional-commits
+ignore=body-is-missing,body-min-length
+
+[title-max-length]
+line-length=72
+
+[body-max-line-length]
+line-length=100

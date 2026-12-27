@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import score, section_head %}
+{% block full_title %}{{ content.site.name }}, security researcher{% endblock %}
+{% block main_class %} class="compact"{% endblock %}
+{% block name %}
+<h1 class="name">{{ content.site.name }}</h1>
+{% endblock %}
+{% block main %}
+<div class="in"><p class="hello">{{ content.site.lead }}</p></div>
+{% if content.cves or content.certs %}
+<div class="band"><div class="in duo">
+{% if content.cves %}
+<section>
+{{ section_head('CVEs', '/cves/', 'All CVEs') }}
+<ul>
+{% for cve in content.cves[:5] %}
+<li class="fact fact-cve"><span><a class="id" href="{{ cve.url }}">{{ cve.id }}</a></span><span>{{ score(cve) }}</span><span>{{ cve.product }}</span><span class="muted">{{ cve.date }}</span></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% if content.certs %}
+<section>
+{{ section_head('Certifications', '/certs/', 'All certs') }}
+<ul>
+{% for cert in content.certs[:5] %}
+<li class="fact fact-cert"><b>{{ cert.acronym }}</b><span><a href="{{ cert.url }}">{{ cert.name }}</a></span><span class="muted">{{ cert.year }}</span></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+</div></div>
+{% endif %}
+{% if content.articles %}
+<div class="in news">
+<section>
+{{ section_head('Latest articles', '/articles/', 'All articles') }}
+<ul>
+{% for article in content.articles[:5] %}
+<li class="item">
+<time class="muted" datetime="{{ article.date }}">{{ article.date }}</time>
+<div><h3><a href="{{ article.path }}">{{ article.title }}</a></h3><p>{{ article.summary }}</p></div>
+<span class="muted">{{ article.category.name }}</span>
+</li>
+{% endfor %}
+</ul>
+</section>
+</div>
+{% endif %}
+{% endblock %}

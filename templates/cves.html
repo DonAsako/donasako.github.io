@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import score %}
+{% set current = 'cves' %}
+{% block title %}CVEs{% endblock %}
+{% block content %}
+<header class="top"><h1>CVEs</h1></header>
+{# The roles keep it a table for screen readers when CSS restacks the rows on phones #}
+<table class="cves" role="table">
+<thead role="rowgroup"><tr role="row">
+{% for label in ('CVE', 'CVSS', 'Product', 'Published') %}
+<th scope="col" role="columnheader">{{ label }}</th>
+{% endfor %}
+</tr></thead>
+<tbody role="rowgroup">
+{% for cve in content.cves %}
+<tr role="row">
+<th scope="row" role="rowheader"><a class="id" href="{{ cve.url }}">{{ cve.id }}</a></th>
+<td role="cell"><span class="phone muted">CVSS </span>{{ score(cve) }}</td>
+<td role="cell">{{ cve.product }}</td>
+<td role="cell">{{ cve.date }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

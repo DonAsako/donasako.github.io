@@ -1,0 +1,50 @@
+{% set nav = [('articles', content.articles), ('cves', content.cves), ('certs', content.certs), ('talks', content.talks), ('whoami', content.whoami)] %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block full_title %}{% block title %}{% endblock %} | {{ content.site.name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ content.site.lead }}{% endblock %}">
+{% set url = content.site.base_url ~ path[1:] %}
+<link rel="canonical" href="{{ url }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:title" content="{{ self.full_title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/site.css">
+{% if content.articles %}
+<link rel="alternate" type="application/atom+xml" title="{{ content.site.name }}" href="/feed.xml">
+{% endif %}
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar"><div class="in">
+{% block name %}
+<a class="name" href="/">{{ content.site.name }}</a>
+{% endblock %}
+<nav class="nav" aria-label="Main">
+{% for label, items in nav if items %}
+<a href="/{{ label }}/"{% if label == current | default('') %} aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
+</nav>
+</div></header>
+<main id="content"{% block main_class %}{% endblock %}>
+{% block main %}
+<div class="in">
+{% block content %}{% endblock %}
+</div>
+{% endblock %}
+</main>
+<footer class="foot"><div class="in">
+<a href="mailto:{{ content.whoami.email }}">{{ content.whoami.email }}</a>
+<ul>
+{% for profile in content.whoami.profiles %}
+<li><a href="{{ profile.url }}">{{ profile.label }}</a></li>
+{% endfor %}
+</ul>
+</div></footer>
+</body>
+</html>

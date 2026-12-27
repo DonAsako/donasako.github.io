@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% set current = 'articles' %}
+{% block title %}{{ category.name ~ ' articles' if category else 'Articles' }}{% endblock %}
+{% block content %}
+<header class="top">
+<h1>Articles</h1>
+{% if content.categories | length > 1 %}
+<nav class="filter" aria-label="Categories">
+<a href="/articles/"{% if not category %} aria-current="page"{% endif %}>All</a>
+{% for item in content.categories %}
+<a href="{{ item.path }}"{% if item == category %} aria-current="page"{% endif %}>{{ item.name }}</a>
+{% endfor %}
+</nav>
+{% endif %}
+</header>
+{% for year, group in articles | groupby('date.year') | reverse %}
+<section class="year">
+<div class="head"><h2>{{ year }}</h2></div>
+<ul>
+{% for article in group %}
+<li class="row art"><time class="muted" datetime="{{ article.date }}">{{ article.date.strftime('%m-%d') }}</time><a href="{{ article.path }}">{{ article.title }}</a><span class="muted">{{ article.category.name }}</span></li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+{% endblock %}

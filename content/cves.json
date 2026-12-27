@@ -1,0 +1,20 @@
+[
+    {
+        "id": "CVE-2026-103275",
+        "score": 4.3,
+        "product": "Ghost",
+        "date": "2026-08-20"
+    },
+    {
+        "id": "CVE-2026-74869",
+        "score": 7.7,
+        "product": "Stoatchat",
+        "date": "2026-08-02"
+    },
+    {
+        "id": "CVE-2026-73058",
+        "score": 5.8,
+        "product": "Stoatchat",
+        "date": "2026-08-02"
+    }
+]

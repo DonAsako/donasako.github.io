@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% set current = 'articles' %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block description %}{{ article.summary }}{% endblock %}
+{% block content %}
+<article class="article">
+<header>
+<h1>{{ article.title }}</h1>
+<p class="facts"><time datetime="{{ article.date }}">{{ article.date }}</time><a href="{{ article.category.path }}">{{ article.category.name }}</a><span>{{ article.minutes }} min</span></p>
+<p class="summary">{{ article.summary }}</p>
+</header>
+{% if article.toc %}
+<nav class="toc" aria-label="Contents">
+<details open>
+<summary>Contents</summary>
+<ul>
+{% for heading in article.toc %}
+<li><a href="#{{ heading.id }}">{{ heading.html | safe }}</a></li>
+{% endfor %}
+</ul>
+</details>
+</nav>
+{% endif %}
+<div class="prose">
+{{ article.html | safe }}
+</div>
+</article>
+{% endblock %}

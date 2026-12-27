@@ -1,0 +1,30 @@
+[
+    {
+        "acronym": "HTB CWEE",
+        "name": "Certified Web Exploitation Expert",
+        "issuer": "Hack The Box",
+        "year": 2026,
+        "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-expert"
+    },
+    {
+        "acronym": "HTB CPTS",
+        "name": "Certified Penetration Testing Specialist",
+        "issuer": "Hack The Box",
+        "year": 2026,
+        "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist"
+    },
+    {
+        "acronym": "HTB CWES",
+        "name": "Certified Web Exploitation Specialist",
+        "issuer": "Hack The Box",
+        "year": 2025,
+        "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist"
+    },
+    {
+        "acronym": "CRTA",
+        "name": "Red Team Analyst",
+        "issuer": "CyberWarFare Labs",
+        "year": 2025,
+        "url": "https://cyberwarfare.live/product/red-team-analyst-crta/"
+    }
+]

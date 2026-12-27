@@ -1,0 +1,39 @@
+{
+    "bio": [
+        "I'm a security researcher working on web applications. I have reported vulnerabilities in Ghost and Stoatchat.",
+        "I also solve crypto challenges and write about the attacks behind them."
+    ],
+    "email": "contact@donasako.fr",
+    "profiles": [
+        {
+            "label": "GitHub",
+            "text": "github.com/DonAsako",
+            "url": "https://github.com/DonAsako"
+        },
+        {
+            "label": "Root-Me",
+            "text": "root-me.org/DonAsako",
+            "url": "https://www.root-me.org/DonAsako"
+        },
+        {
+            "label": "CryptoHack",
+            "text": "cryptohack.org/user/donasako",
+            "url": "https://cryptohack.org/user/donasako/"
+        },
+        {
+            "label": "Hack The Box",
+            "text": "profile.hackthebox.com",
+            "url": "https://profile.hackthebox.com/profile/019c3eab-e85b-7064-99c5-91e034c12f68"
+        },
+        {
+            "label": "CTFtime",
+            "text": "ctftime.org/user/223041",
+            "url": "https://ctftime.org/user/223041"
+        },
+        {
+            "label": "X",
+            "text": "x.com/DonAsako",
+            "url": "https://x.com/DonAsako"
+        }
+    ]
+}

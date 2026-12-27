@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import link_rows %}
+{% set current = 'whoami' %}
+{% block title %}whoami{% endblock %}
+{% block content %}
+<header class="top"><h1>whoami</h1></header>
+<div class="prose about">
+{% for paragraph in content.whoami.bio %}
+<p>{{ paragraph }}</p>
+{% endfor %}
+</div>
+<section class="more">
+<div class="head"><h2>Contact</h2></div>
+<ul>
+<li class="row link"><b>Email</b><span><a href="mailto:{{ content.whoami.email }}">{{ content.whoami.email }}</a></span></li>
+{% if content.whoami.pgp %}
+<li class="row link"><b>PGP</b><span><a class="fingerprint" href="/pgp.asc">{{ content.whoami.pgp | batch(4) | map('join') | join(' ') }}</a></span></li>
+{% endif %}
+{{ link_rows(content.whoami.contacts) }}
+</ul>
+</section>
+{% if content.whoami.profiles %}
+<section class="more">
+<div class="head"><h2>Profiles</h2></div>
+<ul>
+{{ link_rows(content.whoami.profiles) }}
+</ul>
+</section>
+{% endif %}
+{% endblock %}

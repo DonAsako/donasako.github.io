@@ -1,0 +1,13 @@
+{% macro section_head(title, path, label) %}
+<div class="head"><h2>{{ title }}</h2><a href="{{ path }}">{{ label }}</a></div>
+{% endmacro %}
+
+{% macro score(cve) %}
+<span class="score {{ cve.rating }}">{{ '%.1f' | format(cve.score) }}</span> {{ cve.rating }}
+{%- endmacro %}
+
+{% macro link_rows(links) %}
+{% for link in links %}
+<li class="row link"><b>{{ link.label }}</b><span><a href="{{ link.url }}">{{ link.text }}</a></span></li>
+{% endfor %}
+{% endmacro %}
