@@ -18,5 +18,5 @@ Write articles in `content/articles/<slug>/article.md` and put their images in t
 ## License
 
 - Code: [GPL-3.0](LICENSE)
-- Content in `content/`: © Asako, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Content in `content/`: © DonAsako, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Fonts in `static/fonts/`: SIL Open Font License, with the license files in the same folder
