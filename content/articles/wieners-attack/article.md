@@ -1,5 +1,5 @@
 ---
-title: Wiener's Attack
+title: Wiener's Attack on RSA, in Python
 date: 2025-12-07
 category: Cryptanalysis
 minutes: 5

@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% from 'macros.html' import score %}
 {% set current = 'cves' %}
-{% block title %}CVEs{% endblock %}
+{% block title %}Published CVEs: {{ (content.cves | map(attribute='product') | unique | list)[:3] | join(', ') }}{% endblock %}
+{% block description %}CVEs found by {{ content.site.name }} in {{ content.cves | map(attribute='product') | unique | join(', ') }}, with CVSS scores and publication dates.{% endblock %}
 {% block content %}
 <header class="top"><h1>CVEs</h1></header>
 {# The roles keep it a table for screen readers when CSS restacks the rows on phones #}

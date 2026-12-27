@@ -1,8 +1,8 @@
 import datetime
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Self
 
-from pydantic import Field, PositiveInt
+from pydantic import Field, PositiveInt, model_validator
 
 from ..utils import slugify
 from .base import Model
@@ -28,10 +28,21 @@ class Article(Model):
     category: Category
     summary: str
     date: datetime.date
+    updated: datetime.date | None = None
     draft: bool = False
     minutes: PositiveInt
     html: str
     toc: tuple[Heading, ...]
+
+    @model_validator(mode='after')
+    def _check_updated(self) -> Self:
+        if self.updated and self.updated < self.date:
+            raise ValueError('updated is before date')
+        return self
+
+    @property
+    def modified(self) -> datetime.date:
+        return self.updated or self.date
 
     @property
     def path(self) -> str:

@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 {% set current = 'articles' %}
 {% block title %}{{ category.name ~ ' articles' if category else 'Articles' }}{% endblock %}
+{% block description %}{% if category %}{{ category.name }} articles by {{ content.site.name }}.{% else %}Security articles by {{ content.site.name }}. Topics: {{ content.categories | map(attribute='name') | join(', ') }}.{% endif %}{% endblock %}
 {% block content %}
 <header class="top">
-<h1>Articles</h1>
+<h1>{{ category.name if category else 'Articles' }}</h1>
 {% if content.categories | length > 1 %}
 <nav class="filter" aria-label="Categories">
 <a href="/articles/"{% if not category %} aria-current="page"{% endif %}>All</a>

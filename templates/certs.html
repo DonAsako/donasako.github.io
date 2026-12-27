@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% set current = 'certs' %}
-{% block title %}Certifications{% endblock %}
+{% block title %}Security certifications{% endblock %}
+{% block description %}Security certifications held by {{ content.site.name }}: {{ content.certs | map(attribute='acronym') | join(', ') }}.{% endblock %}
 {% block content %}
 <header class="top"><h1>Certifications</h1></header>
 <ul class="list">

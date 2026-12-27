@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for path in paths %}
-<url><loc>{{ content.site.base_url }}{{ path[1:] }}</loc></url>
+{% for page in pages %}
+<url><loc>{{ content.site.base_url }}{{ page.path[1:] }}</loc>{% if page.modified %}<lastmod>{{ page.modified }}</lastmod>{% endif %}</url>
 {% endfor %}
 </urlset>

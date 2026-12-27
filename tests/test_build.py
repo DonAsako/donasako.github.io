@@ -23,6 +23,7 @@ def test_real_site_has_no_dead_link(tmp_path: Path) -> None:
     pages = list(output.rglob('*.html'))
     links = {link for page in pages for link in re.findall(r'(?:href|src)="/([^"#]*)', page.read_text('utf-8'))}
     assert links
+    assert (output / 'social.png').is_file()
     assert [
         link for link in links if not (output / link).is_file() and not (output / link / 'index.html').is_file()
     ] == []
@@ -192,9 +193,51 @@ def test_sitemap_lists_every_page(site: Site) -> None:
         '/',
         '/whoami/',
         '/articles/',
-        '/articles/category/web/',
         '/articles/one/',
     ]
+
+
+def test_category_is_indexed_only_with_several_articles(site: Site) -> None:
+    site.write_article('one', category='Web')
+    site.build()
+    noindex = '<meta name="robots" content="noindex">'
+    assert noindex in site.read('articles/category/web')
+    assert noindex not in site.read('articles')
+
+    site.write_article('two', category='Web')
+    site.build()
+    assert noindex not in site.read('articles/category/web')
+    assert '/articles/category/web/' in (site.root / 'dist' / 'sitemap.xml').read_text('utf-8')
+
+
+def test_every_page_has_its_own_title_and_description(site: Site) -> None:
+    for name, item in (('cves', CVE), ('certs', CERT), ('talks', TALK)):
+        site.write_json(name, [item])
+    site.write_article('one')
+    site.build()
+    pages = [path.read_text('utf-8') for path in (site.root / 'dist').rglob('index.html')]
+    for pattern in (r'<title>(.*?)</title>', r'<meta name="description" content="(.+?)">'):
+        values = [value for page in pages for value in re.findall(pattern, page)]
+        assert len(values) == len(set(values)) == len(pages)
+
+
+def test_updated_article(site: Site) -> None:
+    site.write_article('one', date='2026-01-02', updated='2026-02-03')
+    site.write_article('two', date='2026-01-03')
+    site.build()
+    data = json_ld(site.read('articles/one'))
+    assert (data['datePublished'], data['dateModified']) == ('2026-01-02', '2026-02-03')
+    assert json_ld(site.read('articles/two'))['dateModified'] == '2026-01-03'
+    sitemap = (site.root / 'dist' / 'sitemap.xml').read_text('utf-8')
+    assert '/articles/one/</loc><lastmod>2026-02-03</lastmod>' in sitemap
+    feed = (site.root / 'dist' / 'feed.xml').read_text('utf-8')
+    assert re.findall(r'<updated>(.{10})', feed) == ['2026-02-03', '2026-01-03', '2026-02-03']
+
+
+def test_article_updated_before_its_date(site: Site) -> None:
+    site.write_article('one', date='2026-01-02', updated='2026-01-01')
+    with pytest.raises(ContentError, match='updated is before date'):
+        site.build()
 
 
 def json_ld(page: str) -> dict[str, object]:

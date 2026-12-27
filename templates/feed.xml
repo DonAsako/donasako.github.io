@@ -3,7 +3,7 @@
 <id>{{ content.site.base_url }}</id>
 <title>{{ content.site.name }}</title>
 <subtitle>{{ content.site.lead }}</subtitle>
-<updated>{{ content.articles[0].date }}T00:00:00Z</updated>
+<updated>{{ content.articles | map(attribute='modified') | max }}T00:00:00Z</updated>
 <author><name>{{ content.site.name }}</name></author>
 <link href="{{ content.site.base_url }}"/>
 <link rel="self" href="{{ content.site.base_url }}feed.xml"/>
@@ -12,7 +12,7 @@
 <id>{{ content.site.base_url }}{{ article.path[1:] }}</id>
 <title>{{ article.title }}</title>
 <link href="{{ content.site.base_url }}{{ article.path[1:] }}"/>
-<updated>{{ article.date }}T00:00:00Z</updated>
+<updated>{{ article.modified }}T00:00:00Z</updated>
 <summary>{{ article.summary }}</summary>
 </entry>
 {% endfor %}

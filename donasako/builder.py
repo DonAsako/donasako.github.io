@@ -1,3 +1,4 @@
+import datetime
 import re
 import shutil
 from collections.abc import Iterator
@@ -14,6 +15,8 @@ from .loader import load_content
 from .models import Article, Content
 
 IMAGE = re.compile(r'<img[^>]*? src="([^"]+)"')
+# A category with fewer articles only repeats them, so search engines skip it
+MIN_INDEXED_ARTICLES = 2
 
 
 @dataclass(frozen=True)
@@ -21,6 +24,8 @@ class Page:
     path: str
     template: str
     context: dict[str, Any] = field(default_factory=dict)
+    indexed: bool = True
+    modified: datetime.date | None = None
 
 
 def _pages(content: Content) -> Iterator[Page]:
@@ -39,9 +44,14 @@ def _pages(content: Content) -> Iterator[Page]:
         yield Page('/feed.xml', 'feed.xml')
     for category in content.categories:
         articles = [article for article in content.articles if article.category == category]
-        yield Page(category.path, 'articles.html', {'category': category, 'articles': articles})
+        yield Page(
+            category.path,
+            'articles.html',
+            {'category': category, 'articles': articles},
+            indexed=len(articles) >= MIN_INDEXED_ARTICLES,
+        )
     for article in content.articles:
-        yield Page(article.path, 'article.html', {'article': article})
+        yield Page(article.path, 'article.html', {'article': article}, modified=article.modified)
 
 
 def _render(content: Content, templates: Path) -> dict[str, str]:
@@ -54,12 +64,14 @@ def _render(content: Content, templates: Path) -> dict[str, str]:
     )
     environment.globals['content'] = content
     pages = list(_pages(content))
-    paths = [page.path for page in pages if page.path.endswith('/')]
+    listed = [page for page in pages if page.path.endswith('/') and page.indexed]
     rendered: dict[str, str] = {}
-    for page in [*pages, Page('/sitemap.xml', 'sitemap.xml', {'paths': paths})]:
+    for page in [*pages, Page('/sitemap.xml', 'sitemap.xml', {'pages': listed})]:
         if page.path in rendered:
             raise ContentError(f'{page.path}: two pages have the same address')
-        rendered[page.path] = environment.get_template(page.template).render(page.context, path=page.path)
+        rendered[page.path] = environment.get_template(page.template).render(
+            page.context, path=page.path, indexed=page.indexed
+        )
     return rendered
 
 

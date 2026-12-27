@@ -2,13 +2,17 @@
 {% set current = 'articles' %}
 {% block title %}{{ article.title }}{% endblock %}
 {% block description %}{{ article.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
 {% block schema %}
+<meta property="article:published_time" content="{{ article.date }}">
+<meta property="article:modified_time" content="{{ article.modified }}">
 <script type="application/ld+json">{{ {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     'headline': article.title,
     'description': article.summary,
     'datePublished': article.date | string,
+    'dateModified': article.modified | string,
     'url': url,
     'author': {'@type': 'Person', 'name': content.site.name, 'url': content.site.base_url | string},
 } | tojson }}</script>
@@ -17,7 +21,7 @@
 <article class="article">
 <header>
 <h1>{{ article.title }}</h1>
-<p class="facts"><time datetime="{{ article.date }}">{{ article.date }}</time><a href="{{ article.category.path }}">{{ article.category.name }}</a><span>{{ article.minutes }} min</span></p>
+<p class="facts"><time datetime="{{ article.date }}">{{ article.date }}</time>{% if article.updated %}<span>updated <time datetime="{{ article.updated }}">{{ article.updated }}</time></span>{% endif %}<a href="{{ article.category.path }}">{{ article.category.name }}</a><span>{{ article.minutes }} min</span></p>
 <p class="summary">{{ article.summary }}</p>
 </header>
 {% if article.toc %}

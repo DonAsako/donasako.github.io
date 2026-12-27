@@ -14,6 +14,7 @@ just test     # run the tests
 ```
 
 Write articles in `content/articles/<slug>/article.md` and put their images in the same folder.
+When you revise an article, add `updated: YYYY-MM-DD` to its front matter.
 
 ## License
 
