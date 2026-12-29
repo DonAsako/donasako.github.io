@@ -52,7 +52,7 @@
 <a href="mailto:{{ content.whoami.email }}">{{ content.whoami.email }}</a>
 <ul>
 {% for profile in content.whoami.profiles %}
-<li><a href="{{ profile.url }}">{{ profile.label }}</a></li>
+<li><a href="{{ profile.url }}" target="_blank" rel="noopener">{{ profile.label }}</a></li>
 {% endfor %}
 </ul>
 </div></footer>

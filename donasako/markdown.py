@@ -14,6 +14,7 @@ from pygments.util import ClassNotFound
 from .models import Heading
 from .utils import slugify
 
+EXTERNAL = ('https://', 'http://', '//')
 LATEX = LatexToMathML(fancy_error=False)
 
 
@@ -43,6 +44,13 @@ def _add_captions(state: StateCore) -> None:
             ]
 
 
+def _open_external_links_in_new_tab(state: StateCore) -> None:
+    for token in state.tokens:
+        for child in token.children or ():
+            if child.type == 'link_open' and str(child.attrs['href']).lower().startswith(EXTERNAL):
+                child.attrs |= {'target': '_blank', 'rel': 'noopener'}
+
+
 PARSER = (
     MarkdownIt('commonmark', {'highlight': _render_code})
     .enable('table')
@@ -50,6 +58,7 @@ PARSER = (
     .use(anchors_plugin, min_level=2, max_level=3, slug_func=slugify, permalink=True, permalinkSymbol='#')
 )
 PARSER.core.ruler.push('captions', _add_captions)
+PARSER.core.ruler.push('external_links', _open_external_links_in_new_tab)
 
 
 def render(source: str) -> str:

@@ -44,6 +44,16 @@ def test_sections_have_a_link() -> None:
     )
 
 
+@pytest.mark.parametrize('url', ['https://example.org', 'http://example.org', '//example.org'])
+def test_external_links_open_in_a_new_tab(url: str) -> None:
+    assert render(f'[Link]({url})') == f'<p><a href="{url}" target="_blank" rel="noopener">Link</a></p>\n'
+
+
+@pytest.mark.parametrize('url', ['/whoami/', '#section', 'file.txt', 'mailto:test@example.org'])
+def test_other_links_open_in_the_same_tab(url: str) -> None:
+    assert render(f'[Link]({url})') == f'<p><a href="{url}">Link</a></p>\n'
+
+
 def test_toc_lists_the_sections() -> None:
     source = '## Same\n\n### Detail\n\n## Same\n\n## The $d$ *case*'
     toc = render_toc(source)

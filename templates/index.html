@@ -25,7 +25,7 @@
 {{ section_head('CVEs', '/cves/', 'All CVEs') }}
 <ul>
 {% for cve in content.cves[:5] %}
-<li class="fact fact-cve"><span><a class="id" href="{{ cve.url }}">{{ cve.id }}</a></span><span>{{ score(cve) }}</span><span>{{ cve.product }}</span><span class="muted">{{ cve.date }}</span></li>
+<li class="fact fact-cve"><span><a class="id" href="{{ cve.url }}" target="_blank" rel="noopener">{{ cve.id }}</a></span><span>{{ score(cve) }}</span><span>{{ cve.product }}</span><span class="muted">{{ cve.date }}</span></li>
 {% endfor %}
 </ul>
 </section>
@@ -35,7 +35,7 @@
 {{ section_head('Certifications', '/certs/', 'All certs') }}
 <ul>
 {% for cert in content.certs[:5] %}
-<li class="fact fact-cert"><b>{{ cert.acronym }}</b><span><a href="{{ cert.url }}">{{ cert.name }}</a></span><span class="muted">{{ cert.year }}</span></li>
+<li class="fact fact-cert"><b>{{ cert.acronym }}</b><span><a href="{{ cert.url }}" target="_blank" rel="noopener">{{ cert.name }}</a></span><span class="muted">{{ cert.year }}</span></li>
 {% endfor %}
 </ul>
 </section>

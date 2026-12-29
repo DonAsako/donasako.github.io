@@ -23,6 +23,11 @@ def test_real_site_has_no_dead_link(tmp_path: Path) -> None:
     pages = list(output.rglob('*.html'))
     links = {link for page in pages for link in re.findall(r'(?:href|src)="/([^"#]*)', page.read_text('utf-8'))}
     assert links
+    external = [
+        link for page in pages for link in re.findall(r'<a [^>]*href="https?://[^>]*>', page.read_text('utf-8'))
+    ]
+    assert external
+    assert [link for link in external if 'target="_blank" rel="noopener"' not in link] == []
     assert (output / 'social.png').is_file()
     assert [
         link for link in links if not (output / link).is_file() and not (output / link / 'index.html').is_file()

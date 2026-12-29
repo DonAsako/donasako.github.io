@@ -15,7 +15,7 @@
 <tbody role="rowgroup">
 {% for cve in content.cves %}
 <tr role="row">
-<th scope="row" role="rowheader"><a class="id" href="{{ cve.url }}">{{ cve.id }}</a></th>
+<th scope="row" role="rowheader"><a class="id" href="{{ cve.url }}" target="_blank" rel="noopener">{{ cve.id }}</a></th>
 <td role="cell"><span class="phone muted">CVSS </span>{{ score(cve) }}</td>
 <td role="cell">{{ cve.product }}</td>
 <td role="cell">{{ cve.date }}</td>

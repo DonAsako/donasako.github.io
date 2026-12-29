@@ -8,6 +8,6 @@
 
 {% macro link_rows(links) %}
 {% for link in links %}
-<li class="row link"><b>{{ link.label }}</b><span><a href="{{ link.url }}">{{ link.text }}</a></span></li>
+<li class="row link"><b>{{ link.label }}</b><span><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.text }}</a></span></li>
 {% endfor %}
 {% endmacro %}
